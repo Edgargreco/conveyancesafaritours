@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conveyance Safari Tours - Uganda's Best Safari Company</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #EC5F16;
+            --primary-hover: #D94D0F;
+            --secondary: #0F0E4A;
+            --secondary-hover: #0D0C3A;
+            --text: #6E6E6E;
+            --text-light: #999999;
+            --accent: #000000;
+            --border: #DEE0EA;
+            --background: #FFFFFF;
+            --background-light: #F6F6F6;
+        }
+
+        body {
+            font-family: 'Inter', 'Manrope', sans-serif;
+            color: var(--text);
+            line-height: 1.625;
+            background-color: var(--background);
+            overflow-x: hidden;
+        }
+
+        /* ────────────────────────────────────────────────
+           HAMBURGER MENU STYLES
+        ──────────────────────────────────────────────── */
+        header {
+            background: linear-gradient(135deg, #EC5F16 0%, #FF7A3D 100%);
+            padding: 15px 25px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+        }
+
+        .header-container {
+            max-width: 1290px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            width: 180px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+        }
+
+        .logo-text {
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            line-height: 1.2;
+        }
+
+        /* Desktop nav */
+        .desktop-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+
+        .desktop-nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.25s;
+        }
+
+        .desktop-nav a:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        /* Hamburger icon – shown only on mobile */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1100;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+            transition: all 0.35s ease;
+        }
+
+        .nav-toggle {
+            display: none;
+        }
+
+        /* Mobile menu panel */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 320px;
+            height: 100vh;
+            background: #0F0E4A;
+            color: white;
+            padding: 90px 30px 40px;
+            transition: right 0.45s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 999;
+            overflow-y: auto;
+        }
+
+        #menu-toggle:checked ~ .mobile-menu {
+            right: 0;
+        }
+
+        /* Hamburger → cross animation */
+        #menu-toggle:checked + .hamburger span:nth-child(1) {
+            transform: rotate(45deg) translate(7px, 7px);
+        }
+
+        #menu-toggle:checked + .hamburger span:nth-child(2) {
+            opacity: 0;
+        }
+
+        #menu-toggle:checked + .hamburger span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        .mobile-menu ul {
+            list-style: none;
+        }
+
+        .mobile-menu a {
+            display: block;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .mobile-menu a:hover {
+            padding-left: 12px;
+            color: #EC5F16;
+        }
+
+        /* Overlay – blurs background */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.65);
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            z-index: 500;
+        }
+
+        #menu-toggle:checked ~ .overlay {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* Responsive – show hamburger on tablets & phones */
+        @media (max-width: 1024px) {
+            .hamburger {
+                display: flex;
+            }
+            .desktop-nav {
+                display: none;
+            }
+        }
+
+        /* Hero Carousel */
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3));
+            min-height: 600px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel {
+            display: flex;
+            position: relative;
+            height: 100%;
+            animation: slideshow 15s infinite;
+        }
+
+        @keyframes slideshow {
+            0% { transform: translateX(0); }
+            32% { transform: translateX(0); }
+            33% { transform: translateX(-100%); }
+            65% { transform: translateX(-100%); }
+            66% { transform: translateX(-200%); }
+            99% { transform: translateX(-200%); }
+            100% { transform: translateX(0); }
+        }
+
+        .slide {
+            min-width: 100%;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slide-1 { background-image: url('https://johnbowtoursandtravel.com/wp-content/uploads/2025/07/AdobeStock_749298880-scaled-1.webp'); }
+        .slide-2 { background-image: url('https://johnbowtoursandtravel.com/wp-content/uploads/2025/07/AdobeStock_614543406-scaled-1.webp'); }
+        .slide-3 { background-image: url('https://johnbowtoursandtravel.com/wp-content/uploads/2025/07/AdobeStock_649776739-scaled-1.webp'); }
+
+        .slide-content {
+            max-width: 1290px;
+            margin: 0 auto;
+            padding: 80px 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .slide-info {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .slide-tag {
+            color: var(--secondary);
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .slide-title {
+            font-size: 45px;
+            font-weight: 900;
+            color: var(--secondary);
+            line-height: 1.1;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .slide-description {
+            color: var(--secondary);
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .slide-price {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 30px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .slide-price .amount {
+            color: var(--primary);
+            font-size: 28px;
+        }
+
+        .slide-buttons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+            box-shadow: 0 0 10px rgba(15, 14, 74, 0.5);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-hover);
+            transform: translateY(-2px);
+        }
+
+        .slide-phone {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1290px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--secondary);
+            line-height: 1.2;
+            letter-spacing: -1px;
+            margin-bottom: 40px;
+        }
+
+        .section-description {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text);
+            max-width: 800px;
+            margin-bottom: 50px;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: flex-start;
+        }
+
+        .about-left {
+            border-right: 3px solid var(--primary);
+            padding-right: 50px;
+        }
+
+        .about-left .section-title {
+            margin-bottom: 30px;
+        }
+
+        .about-right {
+            padding-left: 40px;
+        }
+
+        .about-right .section-description {
+            max-width: 100%;
+            margin-bottom: 25px;
+        }
+
+        .about-signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 36px;
+            color: var(--secondary);
+            margin-top: 40px;
+            font-weight: 400;
+        }
+
+        /* Image Section After About */
+        .image-section {
+            padding: 60px 0;
+            background-color: #FFFFFF;
+        }
+
+        .image-container {
+            max-width: 1290px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Why Choose Us Section - Redesigned */
+        .why-choose-container {
+            text-align: center;
+        }
+
+        .why-choose-tag {
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .why-choose-tag::before,
+        .why-choose-tag::after {
+            content: '★';
+            color: #0F0E4A;
+        }
+
+        .why-choose-title {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--secondary);
+            margin-bottom: 50px;
+            line-height: 1.2;
+            position: relative;
+            padding-bottom: 30px;
+        }
+
+        .why-choose-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+        }
+
+        .stats-boxes {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-bottom: 60px;
+            margin-top: 50px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .stat-box {
+            padding: 40px 30px;
+            border-radius: 20px;
+            color: white;
+            text-align: left;
+        }
+
+        .stat-box-primary {
+            background: linear-gradient(135deg, #EC5F16 0%, #FF7A3D 100%);
+        }
+
+        .stat-box-secondary {
+            background: linear-gradient(135deg, #0F0E4A 0%, #1a1860 100%);
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        .stat-text {
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        /* Testimonials Carousel */
+        .testimonials-carousel {
+            margin: 80px 0 60px;
+        }
+
+        .carousel-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .swiper {
+            padding: 10px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .testimonial-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background-color: #e0e0e0;
+        }
+
+        .testimonial-info {
+            flex: 1;
+        }
+
+        .testimonial-name {
+            font-weight: 700;
+            color: var(--secondary);
+            font-size: 14px;
+            margin-bottom: 2px;
+            text-transform: capitalize;
+        }
+
+        .testimonial-date {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .testimonial-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .google-check {
+            color: #34A853;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .testimonial-text {
+            font-size: 13px;
+            color: var(--text);
+            line-height: 1.6;
+            margin-top: auto;
+        }
+
+        .testimonial-text a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* Google Review Card */
+        .google-review-card {
+            background: #f9faff;
+            border: 1px solid #e8f0fe;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .google-logo {
+            font-weight: bold;
+            color: #4285F4;
+            font-size: 20px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .review-header {
+            margin-bottom: 18px;
+        }
+
+        .review-rating {
+            font-size: 16px;
+            color: #f4c430;
+            display: inline-block;
+        }
+
+        .review-text {
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--text);
+            margin: 16px 0;
+        }
+
+        .review-author {
+            font-size: 12px;
+            color: var(--text-light);
+            font-style: italic;
+            margin-top: auto;
+        }
+
+        .google-reviews-section {
+            margin-top: 80px;
+        }
+
+        .features-section {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .feature-highlight {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .feature-icon-large {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 40px;
+        }
+
+        .feature-highlight-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .feature-highlight-text {
+            font-size: 13px;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .explore-button {
+            margin-top: 50px;
+            display: inline-block;
+        }
+
+        /* Why Choose Us */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px;
+            margin: 70px 0;
+        }
+
+        .feature {
+            text-align: center;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 40px;
+            color: white;
+        }
+
+        .feature-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .feature-text {
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Package Grid */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .package {
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            position: relative;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+            background-color: #e0e0e0;
+        }
+
+        .package::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4));
+            z-index: 1;
+        }
+
+        .package:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .package-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0;
+            text-decoration: none;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .package-title:hover {
+            color: var(--primary);
+        }
+
+        /* Featured Packages Section Layout */
+        .packages-section-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 50px;
+            align-items: start;
+        }
+
+        .packages-section-left {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .packages-section-left .section-title {
+            margin-bottom: 25px;
+        }
+
+        .packages-section-right {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .packages-section-right p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text);
+            margin-bottom: 0;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin: 50px 0;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .stars {
+            color: #FFD700;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-text {
+            font-size: 14px;
+            color: var(--text);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--secondary);
+            font-size: 14px;
+        }
+
+        /* Blog Section */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin: 50px 0;
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+        }
+
+        .blog-card:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .blog-image {
+            width: 100%;
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            background-color: #e0e0e0;
+        }
+
+        .blog-content {
+            padding: 25px;
+        }
+
+        .blog-category {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .blog-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--secondary);
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .blog-excerpt {
+            font-size: 13px;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Footer Image Section */
+        .footer-image-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 40px 10px;
+            background: white;
+        }
+
+        .footer-image-section img {
+            max-width: 100%;
+            height: auto;
+            max-height: 200px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: white;
+            padding: 30px 40px 30px;
+            margin-top: 0;
+        }
+
+        .footer-container {
+            max-width: 1290px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-section h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-contact p {
+            margin-bottom: 12px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 30px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom p a {
+            transition: all 0.3s;
+        }
+
+        .footer-bottom p a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .features-section {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .packages-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .packages-section-wrapper {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 30px;
+            }
+
+            .slide-content {
+                grid-template-columns: 1fr;
+                padding: 60px 40px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-left {
+                border-right: none;
+                border-bottom: 3px solid var(--primary);
+                padding-right: 0;
+                padding-bottom: 40px;
+            }
+
+            .about-right {
+                padding-left: 0;
+            }
+
+            .testimonials-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 10px 20px;
+            }
+
+            .logo {
+                width: 140px;
+                gap: 8px;
+            }
+
+            .logo img {
+                width: 40px;
+                height: 40px;
+            }
+
+            .logo-text {
+                font-size: 12px;
+            }
+
+            .footer-image-section {
+                padding: 20px 20px 0;
+            }
+
+            .footer-image-section img {
+                max-height: 150px;
+            }
+
+            .slide-title {
+                font-size: 28px;
+            }
+
+            .features-section {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid,
+            .packages-grid,
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .packages-section-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .package {
+                height: 250px;
+            }
+
+            .package-title {
+                font-size: 20px;
+            }
+
+            .stats-boxes {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 50px 0;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .slide-content {
+                grid-template-columns: 1fr;
+                padding: 40px 20px;
+            }
+
+            .slide-info {
+                padding: 30px 20px;
+            }
+
+            .slide-title {
+                font-size: 28px;
+            }
+
+            .slide-description {
+                font-size: 14px;
+            }
+
+            .package {
+                height: 250px;
+            }
+
+            .package-title {
+                font-size: 18px;
+            }
+
+            .carousel-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="logo.png" alt="Conveyance Safari Tours">
+                <div class="logo-text">Conveyance<br>Safari Tours</div>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#safaris">Safaris</a></li>
+                    <li><a href="#featured">Featured Safari Deals</a></li>
+                    <li><a href="#holiday">Holiday Deals</a></li>
+                    <li><a href="#international">International Deals</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+            </nav>
+
+            <!-- Hamburger Icon (visible on mobile) -->
+            <label for="menu-toggle" class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <!-- Hidden checkbox trigger -->
+            <input type="checkbox" id="menu-toggle" class="nav-toggle" hidden>
+
+            <!-- Mobile Menu Panel -->
+            <nav class="mobile-menu">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#safaris">Uganda Safaris</a></li>
+                    <li><a href="#featured">Featured Safari Deals</a></li>
+                    <li><a href="#holiday">Holiday Packages</a></li>
+                    <li><a href="#international">International Deals</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+            </nav>
+
+            <!-- Overlay (blurs background) -->
+            <label for="menu-toggle" class="overlay"></label>
+        </div>
+    </header>
+
+    <!-- WhatsApp Widget -->
+    <div id="whatsapp-widget" style="position: fixed; bottom: 30px; left: 30px; z-index: 999;">
+        <a href="https://wa.me/254758943291" target="_blank" style="
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            text-decoration: none;
+            font-size: 28px;
+            color: white;
+            transition: all 0.3s;
+        " onmouseover="this.style.transform='scale(1.1)'; this.style.boxShadow='0 6px 20px rgba(37, 211, 102, 0.4)'" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 12px rgba(0, 0, 0, 0.15)'">
+            💬
+        </a>
+    </div>
+
+    <!-- Hero Carousel -->
+    <section class="hero-section">
+        <div class="carousel">
+            <!-- Slide 1 -->
+            <div class="slide slide-1">
+                <div class="slide-content">
+                    <div class="slide-info">
+                        <div class="slide-tag">DISCOVER UGANDA'S WILDLIFE</div>
+                        <h1 class="slide-title">3-Day Queen Elizabeth Safari</h1>
+                        <p class="slide-description">Witness breathtaking landscapes, encounter the Big Five, and experience unforgettable game drives with a trusted travel agency in Uganda on the pearl of Africa.</p>
+                        <div class="slide-price">Starting from <span class="amount">USD, 970</span> Per Person Sharing</div>
+                        <div class="slide-buttons">
+                            <button class="btn btn-primary">Book Your Safari Now</button>
+                            <div class="slide-phone">+254 758 943 291</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide slide-2">
+                <div class="slide-content">
+                    <div class="slide-info">
+                        <div class="slide-tag">GORILLAS AND MOUNTAIN ADVENTURE</div>
+                        <h1 class="slide-title">3-Day Mgahinga Gorilla Safari</h1>
+                        <p class="slide-description">Trek mountain gorillas in their natural habitat, explore pristine volcanic landscapes, and experience the tranquility of Mgahinga Impenetrable National Park.</p>
+                        <div class="slide-price">Starting from <span class="amount">USD, 950</span> Per Person Sharing</div>
+                        <div class="slide-buttons">
+                            <button class="btn btn-primary">Book Your Safari Now</button>
+                            <div class="slide-phone">+254 758 943 291</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide slide-3">
+                <div class="slide-content">
+                    <div class="slide-info">
+                        <div class="slide-tag">UGANDA'S LAKE PARADISE – SUN, SAND & SERENITY</div>
+                        <h1 class="slide-title">4-Day Lake Victoria Beach Holiday</h1>
+                        <p class="slide-description">Unwind along the pristine shores of Lake Victoria, soak in the turquoise waters, and indulge in luxurious beachfront experiences on Africa's largest lake.</p>
+                        <div class="slide-price">Starting from <span class="amount">USD, 350</span> Per Person Sharing</div>
+                        <div class="slide-buttons">
+                            <button class="btn btn-primary">Book Your Safari Now</button>
+                            <div class="slide-phone">+254 758 943 291</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" style="background-color: var(--background-light);">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-left">
+                    <h2 class="section-title">Your Gateway to Unforgettable African Adventures with a Trusted Safari Company in Uganda</h2>
+                    <p class="section-description">Welcome to Conveyance Safari Tours, a premier safari company in Uganda and trusted travel agency in Uganda, where your journey into the heart of Africa begins. With almost ten years of expertise in the travel industry, we specialize in crafting unforgettable experiences that showcase Uganda's breathtaking landscapes, iconic wildlife, and vibrant culture.</p>
+                </div>
+                <div class="about-right">
+                    <p class="section-description">At Conveyance Safari Tours, a trusted safari company in Uganda and reputable travel agency in Uganda, we believe that every journey should be as unique as the traveler. Our curated packages, from budget-friendly safaris to luxurious getaways, are designed to immerse you in the beauty and diversity of Africa.</p>
+                    <p class="section-description">With a focus on professionalism and excellence, we partner only with trusted suppliers and guides to ensure seamless travel, unmatched comfort, and moments you'll cherish forever.</p>
+                    <p class="section-description">Let us guide you through the wonders of Uganda and beyond—where adventure, relaxation, and discovery come together to create experiences that last a lifetime. Your African story begins here.</p>
+                    <div class="about-signature">Conveyance Safari Tours</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Section After About -->
+    <section class="image-section">
+        <div class="image-container">
+            <img src="https://johnbowtoursandtravel.com/wp-content/uploads/2025/07/DSC_3240-1-scaled-1.webp" alt="Conveyance Safari Tours Experience">
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section">
+        <div class="container">
+            <div class="why-choose-container">
+                <div class="why-choose-tag">EXPERIENCE THE DIFFERENCE</div>
+                <h2 class="why-choose-title">Why Choose to Travel with Conveyance Safari Tours?</h2>
+                
+                <div class="stats-boxes">
+                    <div class="stat-box stat-box-primary">
+                        <div class="stat-number">Almost 10 Years</div>
+                        <div class="stat-text">of Creating Lifelong Memories</div>
+                    </div>
+                    <div class="stat-box stat-box-secondary">
+                        <div class="stat-number">5,000+</div>
+                        <div class="stat-text">Successful Safaris and Counting</div>
+                    </div>
+                </div>
+
+                <!-- Auto-rotating Testimonials Carousel with Swiper -->
+                <div class="testimonials-carousel">
+                    <h3 class="carousel-title">What Our Clients Say</h3>
+                    <div class="swiper testimonials-swiper">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <div class="testimonial-card">
+                                    <div class="testimonial-header">
+                                        <div class="testimonial-avatar">
+                                            <img src="https://ui-avatars.com/api/?name=Gladys+N&background=EC5F16&color=fff&size=128&rounded=true" alt="Gladys N">
+                                        </div>
+                                        <div class="testimonial-info">
+                                            <div class="testimonial-name">Gladys N</div>
+                                            <div class="testimonial-date">2023-09-11</div>
+                                        </div>
+                                    </div>
+                                    <div class="testimonial-rating">★★★★★ <span class="google-check">✔</span></div>
+                                    <p class="testimonial-text">Efficient. Eunice of John Bow was pretty helpful from getting us a hotel to SGR tickets, and transfers to the hotel. <a href="#">Read more</a></p>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide">
+                                <div class="testimonial-card">
+                                    <div class="testimonial-header">
+                                        <div class="testimonial-avatar">
+                                            <img src="https://ui-avatars.com/api/?name=Christine+N&background=0F0E4A&color=fff&size=128&rounded=true" alt="Christine N">
+                                        </div>
+                                        <div class="testimonial-info">
+                                            <div class="testimonial-name">Christine N</div>
+                                            <div class="testimonial-date">2023-08-22</div>
+                                        </div>
+                                    </div>
+                                    <div class="testimonial-rating">★★★★★ <span class="google-check">✔</span></div>
+                                    <p class="testimonial-text">Awesome experience. This travel company was very efficient. I engaged them on WhatsApp in the morning and by afternoon they had finalised. <a href="#">Read more</a></p>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide">
+                                <div class="testimonial-card">
+                                    <div class="testimonial-header">
+                                        <div class="testimonial-avatar">
+                                            <img src="https://ui-avatars.com/api/?name=Michael+Mkanzi&background=EC5F16&color=fff&size=128&rounded=true" alt="Michael Mkanzi">
+                                        </div>
+                                        <div class="testimonial-info">
+                                            <div class="testimonial-name">Michael Mkanzi</div>
+                                            <div class="testimonial-date">2025-01-08</div>
+                                        </div>
+                                    </div>
+                                    <div class="testimonial-rating">★★★★★ <span class="google-check">✔</span></div>
+                                    <p class="testimonial-text">Great service, responsive and easily reachable. Got us a great offer. Thank you. <a href="#">Read more</a></p>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide">
+                                <div class="testimonial-card">
+                                    <div class="testimonial-header">
+                                        <div class="testimonial-avatar">
+                                            <img src="https://ui-avatars.com/api/?name=Trufosa+Ogonda&background=0F0E4A&color=fff&size=128&rounded=true" alt="Trufosa Ogonda">
+                                        </div>
+                                        <div class="testimonial-info">
+                                            <div class="testimonial-name">Trufosa Ogonda</div>
+                                            <div class="testimonial-date">2025-01-08</div>
+                                        </div>
+                                    </div>
+                                    <div class="testimonial-rating">★★★★★ <span class="google-check">✔</span></div>
+                                    <p class="testimonial-text">I have used Conveyance Safari Tours several times for holiday bookings with my family. They are efficient, dependable and customer centric. <a href="#">Read more</a></p>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide">
+                                <div class="testimonial-card">
+                                    <div class="testimonial-header">
+                                        <div class="testimonial-avatar">
+                                            <img src="https://ui-avatars.com/api/?name=Jane+Sassy&background=EC5F16&color=fff&size=128&rounded=true" alt="Jane Sassy">
+                                        </div>
+                                        <div class="testimonial-info">
+                                            <div class="testimonial-name">Jane Sassy</div>
+                                            <div class="testimonial-date">2025-09-05</div>
+                                        </div>
+                                    </div>
+                                    <div class="testimonial-rating">★★★★★ <span class="google-check">✔</span></div>
+                                    <p class="testimonial-text">My kids and I enjoyed our vacation at Diani. Communication was prompt, timely and effective. Hotels and options were perfect. <a href="#">Read more</a></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Reviews Carousel (Scrolls Opposite Direction) -->
+                <div class="google-reviews-section">
+                    <h3 class="carousel-title">Google Reviews (4.8 ★ from 200+ verified customers)</h3>
+                    <div class="swiper google-swiper">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <div class="google-review-card">
+                                    <div class="review-header">
+                                        <span class="google-logo">Google</span>
+                                        <div class="review-rating">★★★★★ <span class="google-check">✔ Verified</span></div>
+                                    </div>
+                                    <p class="review-text">Professional team — organized our last-minute Mombasa trip perfectly. Everything exceeded expectations!</p>
+                                    <div class="review-author">— Rose M., June 2025</div>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide">
+                                <div class="google-review-card">
+                                    <div class="review-header">
+                                        <span class="google-logo">Google</span>
+                                        <div class="review-rating">★★★★★ <span class="google-check">✔ Verified</span></div>
+                                    </div>
+                                    <p class="review-text">Excellent communication and planning for our family safari. Highly recommended!</p>
+                                    <div class="review-author">— James K., March 2025</div>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide">
+                                <div class="google-review-card">
+                                    <div class="review-header">
+                                        <span class="google-logo">Google</span>
+                                        <div class="review-rating">★★★★★ <span class="google-check">✔ Verified</span></div>
+                                    </div>
+                                    <p class="review-text">Very responsive, great value for money, and seamless bookings every time.</p>
+                                    <div class="review-author">— Sarah W., January 2025</div>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide">
+                                <div class="google-review-card">
+                                    <div class="review-header">
+                                        <span class="google-logo">Google</span>
+                                        <div class="review-rating">★★★★★ <span class="google-check">✔ Verified</span></div>
+                                    </div>
+                                    <p class="review-text">Morris was amazing — on time, knowledgeable, and made our safari unforgettable.</p>
+                                    <div class="review-author">— David L., April 2025</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Features Section -->
+                <div class="features-section">
+                    <div class="feature-highlight">
+                        <div class="feature-icon-large">🎯</div>
+                        <h3 class="feature-highlight-title">Personalized Travel</h3>
+                        <p class="feature-highlight-text">We craft tailor-made itineraries that align perfectly with your preferences, ensuring every journey feels personal and unforgettable.</p>
+                    </div>
+                    <div class="feature-highlight">
+                        <div class="feature-icon-large">⭐</div>
+                        <h3 class="feature-highlight-title">Unmatched Expertise</h3>
+                        <p class="feature-highlight-text">We work with trusted partners, certified guides, and top-notch suppliers to deliver seamless, high-quality travel services.</p>
+                    </div>
+                    <div class="feature-highlight">
+                        <div class="feature-icon-large">💎</div>
+                        <h3 class="feature-highlight-title">Exceptional Value</h3>
+                        <p class="feature-highlight-text">We provide competitive pricing without compromising on quality, offering you unparalleled experiences and memories.</p>
+                    </div>
+                </div>
+
+                <div class="explore-button">
+                    <button class="btn btn-primary">🔍 Explore Our Travel Deals</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Packages -->
+    <section class="section" style="background-color: var(--background-light);">
+        <div class="container">
+            <div class="packages-section-wrapper">
+                <div class="packages-section-left">
+                    <h2 class="section-title">Your Journey, Your Way – Handpicked Adventures</h2>
+                </div>
+                <div class="packages-section-right">
+                    <p>Discover a variety of expertly curated tours and travel packages from a leading safari company in Uganda, tailored to suit every type of traveler. From thrilling Ugandan safaris to relaxing holiday getaways, international adventures, and corporate retreats, we have something special for everyone.</p>
+                </div>
+            </div>
+            
+            <div class="packages-grid">
+                <div class="package" style="background-image: url('https://johnbowtoursandtravel.com/wp-content/uploads/2025/07/AdobeStock_749298880-scaled-1.webp');">
+                    <h3 class="package-title">🎒 Uganda Safaris</h3>
+                </div>
+                <div class="package" style="background-image: url('https://johnbowtoursandtravel.com/wp-content/uploads/2025/07/AdobeStock_614543406-scaled-1.webp');">
+                    <h3 class="package-title">🏖️ Lake & Beach Holidays</h3>
+                </div>
+                <div class="package" style="background-image: url('https://johnbowtoursandtravel.com/wp-content/uploads/2025/07/DSC_3240-1-scaled-1.webp');">
+                    <h3 class="package-title">✨ Gorilla Trekking Deals</h3>
+                </div>
+                <div class="package" style="background-image: url('https://johnbowtoursandtravel.com/wp-content/uploads/2025/06/Zebras-in-Nairobi-Flickr-Rod-Waddington.webp');">
+                    <h3 class="package-title">👥 MICE & Corporate Events</h3>
+                </div>
+                <div class="package" style="background-image: url('https://johnbowtoursandtravel.com/wp-content/uploads/2025/07/AdobeStock_749298880-scaled-1.webp');">
+                    <h3 class="package-title">🌍 East Africa Tours & Kenya Deals</h3>
+                </div>
+                <div class="package" style="background-image: url('https://johnbowtoursandtravel.com/wp-content/uploads/2025/07/AdobeStock_614543406-scaled-1.webp');">
+                    <h3 class="package-title">✈️ International Deals</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Blog Section -->
+    <section class="section" style="background-color: var(--background-light);">
+        <div class="container">
+            <h2 class="section-title">Latest Travel Guides</h2>
+            
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <div class="blog-image" style="background-image: url('https://johnbowtoursandtravel.com/wp-content/uploads/2025/06/Zebras-in-Nairobi-Flickr-Rod-Waddington.webp');"></div>
+                    <div class="blog-content">
+                        <div class="blog-category">Family Travel</div>
+                        <h3 class="blog-title">Discover Uganda with Conveyance Safari Tours: Where Adventure Meets Luxury</h3>
+                        <p class="blog-excerpt">Uganda is more than a destination — it's a tapestry of sights, sounds, and heartbeats that stay with you long after you've left.</p>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <div class="blog-image" style="background-image: url('https://johnbowtoursandtravel.com/wp-content/uploads/2025/07/AdobeStock_749298880-scaled-1.webp');"></div>
+                    <div class="blog-content">
+                        <div class="blog-category">Destinations</div>
+                        <h3 class="blog-title">Safari and Beach Holidays in Uganda – The Perfect African Escape</h3>
+                        <p class="blog-excerpt">Kenya is one of the few destinations in the world where you can combine thrilling safari adventures with relaxing beach holidays.</p>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <div class="blog-image" style="background-image: url('https://johnbowtoursandtravel.com/wp-content/uploads/2025/07/DSC_3240-1-scaled-1.webp');"></div>
+                    <div class="blog-content">
+                        <div class="blog-category">Destinations</div>
+                        <h3 class="blog-title">10 Best Luxury Uganda Safari Lodges & Camps</h3>
+                        <p class="blog-excerpt">Uganda is the ultimate safari destination, offering unforgettable wildlife experiences, rich cultural encounters, and stunning landscapes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Image Section -->
+    <div class="footer-image-section">
+        <img src="JB-footer.png" alt="Conveyance Safari Tours Footer Image">
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p style="margin-bottom: 15px;">Uganda Safari Headquarters, Kampala, Uganda</p>
+                    <p style="margin-bottom: 8px;">+256 701 234 567</p>
+                    <p style="margin-bottom: 8px;">+256 702 345 678</p>
+                    <p>info@conveyancesafaritours.com</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Our Company</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Our Team</a></li>
+                        <li><a href="#">Our Fleet</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Gallery</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Safari Deals</h3>
+                    <ul>
+                        <li><a href="#">Safaris</a></li>
+                        <li><a href="#">Featured Deals</a></li>
+                        <li><a href="#">Holiday Deals</a></li>
+                        <li><a href="#">International Deals</a></li>
+                        <li><a href="#">MICE</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Air Ticketing/Visa</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="https://facebook.com/johnbowtravels" title="Facebook">f</a>
+                        <a href="https://twitter.com/JohnbowT" title="Twitter">𝕏</a>
+                        <a href="https://instagram.com/johnbow_tours" title="Instagram">📷</a>
+                        <a href="https://tripadvisor.com" title="TripAdvisor">✓</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>Copyright © 2025 Conveyance Safari Tours. All rights reserved. | ❤️ <a href="https://grecotechgraphix.com/" target="_blank" style="color: var(--primary); text-decoration: none; font-weight: 600;">Designed by Grecotech&graphix</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        // Optional: Close menu when clicking any link
+        document.querySelectorAll('.mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('menu-toggle').checked = false;
+            });
+        });
+
+        // Optional: Close menu when clicking overlay
+        document.querySelector('.overlay')?.addEventListener('click', () => {
+            document.getElementById('menu-toggle').checked = false;
+        });
+
+        // Testimonials – slides RIGHT (normal direction)
+        new Swiper('.testimonials-swiper', {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            loop: true,
+            autoplay: {
+                delay: 5200,
+                disableOnInteraction: false,
+                reverseDirection: false
+            },
+            breakpoints: {
+                768:  { slidesPerView: 2 },
+                1024: { slidesPerView: 3 }
+            }
+        });
+
+        // Google Reviews – slides LEFT (reverse)
+        new Swiper('.google-swiper', {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            loop: true,
+            autoplay: {
+                delay: 4800,
+                disableOnInteraction: false,
+                reverseDirection: true
+            },
+            breakpoints: {
+                768:  { slidesPerView: 2 },
+                1024: { slidesPerView: 3 }
+            }
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Add scroll animation for elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature, .blog-card, .testimonial').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
